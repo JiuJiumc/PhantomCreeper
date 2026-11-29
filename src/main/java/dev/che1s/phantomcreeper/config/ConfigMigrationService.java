@@ -28,6 +28,10 @@ final class ConfigMigrationService {
         changed |= setIfMissing(config, "model.modelengine-auto-install-blueprint", true);
         changed |= setIfMissing(config, "bstats-enabled", true);
         changed |= migrateLegacyExplosionConfig(config);
+        if (setIfMissing(config, "combat.explosion.protect-item-frames", true)) {
+            config.setComments("combat.explosion.protect-item-frames", List.of("保护普通及荧光展示框及框内物品免受幻翼苦力怕自爆。"));
+            changed = true;
+        }
         changed |= migrateLegacySpawnConfig(config);
         return changed;
     }

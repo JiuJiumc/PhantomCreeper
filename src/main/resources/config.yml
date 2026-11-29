@@ -115,6 +115,9 @@ combat:
     # 是否允许爆炸破坏方块，默认关闭。
     # Whether the explosion may break blocks; disabled by default.
     break-blocks: false
+
+    # 保护普通及荧光展示框及框内物品免受幻翼苦力怕自爆。
+    protect-item-frames: true
     # 爆炸后是否生成火焰。
     # Whether the explosion creates fire.
     set-fire: false

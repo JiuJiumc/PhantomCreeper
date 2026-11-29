@@ -227,11 +227,12 @@ public final class PhantomCreeperManager {
     }
 
     public void withExplosionContext(
+            UUID source,
             PluginSettings.Explosion settings,
             Location center,
             Runnable explosionAction) {
         ExplosionContext previous = explosionContext.get();
-        explosionContext.set(new ExplosionContext(settings, center.clone()));
+        explosionContext.set(new ExplosionContext(source, settings, center.clone()));
         try {
             explosionAction.run();
         } finally {
@@ -243,11 +244,22 @@ public final class PhantomCreeperManager {
         }
     }
 
+    public boolean protectsFrameFrom(Entity source) {
+        ExplosionContext context = explosionContext.get();
+        return context != null && context.settings().protectItemFrames()
+                && (source == null || context.source().equals(source.getUniqueId()));
+    }
+
     public void adjustExplosionDamage(EntityDamageEvent event) {
         ExplosionContext context = explosionContext.get();
         if (context == null
                 || (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_EXPLOSION
                 && event.getCause() != EntityDamageEvent.DamageCause.BLOCK_EXPLOSION)) {
+            return;
+        }
+        if (event.getEntity() instanceof org.bukkit.entity.ItemFrame
+                && protectsFrameFrom(event.getDamageSource().getDirectEntity())) {
+            event.setCancelled(true);
             return;
         }
         Location entityLocation = event.getEntity().getLocation();
@@ -331,6 +343,6 @@ public final class PhantomCreeperManager {
         recentExplosionVictims.entrySet().removeIf(entry -> entry.getValue() < now);
     }
 
-    private record ExplosionContext(PluginSettings.Explosion settings, Location center) {
+    private record ExplosionContext(UUID source, PluginSettings.Explosion settings, Location center) {
     }
 }

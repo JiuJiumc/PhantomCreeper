@@ -46,6 +46,14 @@ public final class CreatureListener implements Listener {
         manager.adjustExplosionDamage(event);
     }
 
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onFrameBreak(org.bukkit.event.hanging.HangingBreakEvent event) {
+        if (!(event.getEntity() instanceof org.bukkit.entity.ItemFrame)
+                || event.getCause() != org.bukkit.event.hanging.HangingBreakEvent.RemoveCause.EXPLOSION) return;
+        var source = event instanceof org.bukkit.event.hanging.HangingBreakByEntityEvent e ? e.getRemover() : null;
+        if (manager.protectsFrameFrom(source)) event.setCancelled(true);
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onDeath(EntityDeathEvent event) {
         PhantomCreeperController controller = manager.controller(event.getEntity());

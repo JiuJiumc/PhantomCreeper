@@ -6,7 +6,7 @@
 
     <groupId>dev.che1s</groupId>
     <artifactId>PhantomCreeper</artifactId>
-    <version>1.0.5-jiujiu.3</version>
+    <version>1.0.5-jiujiu.4</version>
     <packaging>jar</packaging>
 
     <name>PhantomCreeper</name>
@@ -110,7 +110,7 @@
     </dependencies>
 
     <build>
-        <finalName>PhantomCreeper-1.0.5</finalName>
+        <finalName>PhantomCreeper</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>

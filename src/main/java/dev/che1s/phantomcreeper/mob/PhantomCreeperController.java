@@ -369,6 +369,7 @@ public final class PhantomCreeperController {
             entity.setInvulnerable(true);
         }
         manager.withExplosionContext(
+                entity.getUniqueId(),
                 explosion,
                 center,
                 () -> world.createExplosion(
