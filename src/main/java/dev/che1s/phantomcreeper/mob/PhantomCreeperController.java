@@ -368,23 +368,20 @@ public final class PhantomCreeperController {
         if (!explosion.damageSelf()) {
             entity.setInvulnerable(true);
         }
-        manager.withExplosionContext(
-                entity.getUniqueId(),
-                explosion,
-                center,
-                () -> world.createExplosion(
-                        center,
-                        (float) (explosion.radius() / 2.0),
-                        explosion.setFire(),
-                        explosion.breakBlocks(),
-                        entity
-                )
-        );
-        cancelTask();
-        closeModel();
-        manager.forget(this);
-        if (entity.isValid()) {
-            entity.remove();
+        try {
+            manager.withExplosionContext(entity.getUniqueId(), explosion, center, () -> {
+                if (explosion.firework()) {
+                    FireworkBurst.detonate(world, center, entity, explosion);
+                } else {
+                    world.createExplosion(center, (float) (explosion.radius() / 2.0),
+                            explosion.setFire(), explosion.breakBlocks(), entity);
+                }
+            });
+        } finally {
+            cancelTask();
+            closeModel();
+            manager.forget(this);
+            if (entity.isValid()) entity.remove();
         }
     }
 

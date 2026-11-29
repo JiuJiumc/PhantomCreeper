@@ -80,6 +80,7 @@ final class ConfigSettingsReader {
                         new PluginSettings.Explosion(
                                 config.getBoolean("combat.explosion.break-blocks", false),
                                 config.getBoolean("combat.explosion.protect-item-frames", true),
+                                config.getBoolean("combat.explosion.firework", true),
                                 positive(config.getDouble("combat.explosion.radius", 6.0), 6.0),
                                 nonNegative(config.getDouble("combat.explosion.damage", 20.0), 20.0),
                                 config.getBoolean("combat.explosion.damage-falloff", true),

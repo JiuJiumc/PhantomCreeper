@@ -78,6 +78,7 @@ public record PluginSettings(
     public record Explosion(
             boolean breakBlocks,
             boolean protectItemFrames,
+            boolean firework,
             double radius,
             double damage,
             boolean damageFalloff,

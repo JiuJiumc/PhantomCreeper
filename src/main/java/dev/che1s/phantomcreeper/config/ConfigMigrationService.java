@@ -32,6 +32,10 @@ final class ConfigMigrationService {
             config.setComments("combat.explosion.protect-item-frames", List.of("保护普通及荧光展示框及框内物品免受幻翼苦力怕自爆。"));
             changed = true;
         }
+        if (setIfMissing(config, "combat.explosion.firework", true)) {
+            config.setComments("combat.explosion.firework", List.of("开启时用烟花粒子和声音代替真实爆炸，仅对战斗目标造成范围伤害，不点火、不破坏方块和展示框；关闭恢复旧模式。"));
+            changed = true;
+        }
         changed |= migrateLegacySpawnConfig(config);
         return changed;
     }

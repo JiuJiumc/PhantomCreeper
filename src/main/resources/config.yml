@@ -103,6 +103,8 @@ combat:
   fuse-cancel-radius: 7.0
 
   explosion:
+    # 开启时用烟花粒子和声音代替真实爆炸，仅对战斗目标造成范围伤害，不点火、不破坏方块和展示框；关闭恢复旧模式。
+    firework: true
     # 爆炸范围，单位为格；内部按该值计算 Minecraft 爆炸威力。
     # Explosion radius in blocks; internally converted to Minecraft explosion power.
     radius: 6.0
