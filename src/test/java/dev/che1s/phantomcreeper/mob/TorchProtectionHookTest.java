@@ -7,14 +7,17 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.event.server.PluginDisableEvent;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import java.util.UUID;
 import java.util.logging.Logger;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class TorchProtectionHookTest {
-    @Test void optionalProviderEnableDisableAndConsumerCloseDoNotRetainProtection() {
+    @ParameterizedTest
+    @ValueSource(strings = {"StarryHuanYi", "JiuJiuHuanYi"})
+    void optionalProviderEnableDisableAndConsumerCloseDoNotRetainProtection(String name) {
         JavaPlugin owner = mock(JavaPlugin.class);
         Server server = mock(Server.class);
         PluginManager manager = mock(PluginManager.class);
@@ -25,7 +28,7 @@ class TorchProtectionHookTest {
         UUID id = UUID.randomUUID();
         assertFalse(hook.protects(id));
         Plugin provider = mock(Plugin.class, withSettings().extraInterfaces(TorchProtection.class));
-        when(provider.getName()).thenReturn("StarryHuanYi");
+        when(provider.getName()).thenReturn(name);
         when(provider.isEnabled()).thenReturn(true);
         when(((TorchProtection) provider).isProtectedFromPhantoms(id)).thenReturn(true);
         PluginEnableEvent enable = mock(PluginEnableEvent.class);

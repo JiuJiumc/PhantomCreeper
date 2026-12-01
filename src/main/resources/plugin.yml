@@ -11,6 +11,7 @@ softdepend:
   - ModelEngine
   - PlaceholderAPI
   - StarryHuanYi
+  - JiuJiuHuanYi
 libraries:
   - "org.xerial:sqlite-jdbc:${sqlite.version}"
 

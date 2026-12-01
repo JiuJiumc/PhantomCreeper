@@ -6,7 +6,7 @@
 
     <groupId>dev.che1s</groupId>
     <artifactId>PhantomCreeper</artifactId>
-    <version>1.0.5-jiujiu.5</version>
+    <version>1.0.5-jiujiu.6</version>
     <packaging>jar</packaging>
 
     <name>PhantomCreeper</name>

@@ -21,7 +21,9 @@ final class TorchProtectionHook implements Listener, AutoCloseable {
     TorchProtectionHook(JavaPlugin owner) {
         this.owner = owner;
         owner.getServer().getPluginManager().registerEvents(this, owner);
-        connect(owner.getServer().getPluginManager().getPlugin("StarryHuanYi"));
+        Plugin provider = owner.getServer().getPluginManager().getPlugin("JiuJiuHuanYi");
+        if (provider == null) provider = owner.getServer().getPluginManager().getPlugin("StarryHuanYi");
+        connect(provider);
     }
 
     boolean protects(UUID id) { return id != null && protection.test(id); }
@@ -30,7 +32,7 @@ final class TorchProtectionHook implements Listener, AutoCloseable {
         if (closed || provider == null || !provider.isEnabled()) return;
         try {
             protection = ApiBridge.bind(provider);
-            owner.getLogger().info("已接入 StarryHuanYi 火把保护：不锁定受保护玩家，爆炸波及伤害保持原样。");
+            owner.getLogger().info("已接入 " + provider.getName() + " 火把保护：不锁定受保护玩家，爆炸波及伤害保持原样。");
         } catch (LinkageError | IllegalArgumentException error) {
             protection = NONE;
             owner.getLogger().warning("StarryHuanYi 缺少火把保护接口，请同时更新两个插件并重启；当前未启用火把联动。");
@@ -47,11 +49,11 @@ final class TorchProtectionHook implements Listener, AutoCloseable {
     }
 
     @EventHandler public void enabled(PluginEnableEvent event) {
-        if (event.getPlugin().getName().equals("StarryHuanYi")) connect(event.getPlugin());
+        if ((event.getPlugin().getName().equals("StarryHuanYi") || event.getPlugin().getName().equals("JiuJiuHuanYi"))) connect(event.getPlugin());
     }
 
     @EventHandler public void disabled(PluginDisableEvent event) {
-        if (event.getPlugin().getName().equals("StarryHuanYi")) protection = NONE;
+        if ((event.getPlugin().getName().equals("StarryHuanYi") || event.getPlugin().getName().equals("JiuJiuHuanYi"))) protection = NONE;
     }
 
     @Override public void close() {
